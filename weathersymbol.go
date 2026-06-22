@@ -35,6 +35,8 @@ func (w WeatherSymbol) String() string {
 
 // Identifier returns a unique identifier for the weather symbol, or the
 // special string "<error>" if the symbol is invalid.
+//
+// Except for the <error> sting, you can find images with matching names under https://github.com/metno/weathericons
 func (w WeatherSymbol) Identifier() string {
 
 	str, ok := identifiers[w.WithoutSunState()]
