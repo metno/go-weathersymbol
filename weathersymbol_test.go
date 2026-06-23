@@ -10,7 +10,7 @@ func TestString(t *testing.T) {
 		t.Errorf("unexpected value for Fair with sun down: %s", id)
 	}
 	if id := Fair.WithSun(PolarTwighlight).String(); id != "Fair" {
-		t.Errorf("unexpected value for Fair with polar twighlight: %s", id)
+		t.Errorf("unexpected value for Fair with polar twilight: %s", id)
 	}
 }
 
@@ -42,7 +42,7 @@ func TestIdentifier(t *testing.T) {
 		t.Errorf("unexpected value for Fair with day down: %s", id)
 	}
 	if id := Fair.WithSun(PolarTwighlight).Identifier(); id != "fair_polartwilight" {
-		t.Errorf("unexpected value for Fair with polar twighlight: %s", id)
+		t.Errorf("unexpected value for Fair with polar twilight: %s", id)
 	}
 }
 
@@ -54,7 +54,7 @@ func TestSunlesIdentifier(t *testing.T) {
 		t.Errorf("unexpected value for Cloudy with sun down: %s", id)
 	}
 	if id := Cloudy.WithSun(PolarTwighlight).Identifier(); id != "cloudy" {
-		t.Errorf("unexpected value for Cloudy with polar twighlight: %s", id)
+		t.Errorf("unexpected value for Cloudy with polar twilight: %s", id)
 	}
 }
 
@@ -67,21 +67,21 @@ func TestExtractSunState(t *testing.T) {
 func TestMultipleSunStates(t *testing.T) {
 	s := ClearSky
 	if state := s.SunState(); state != Up {
-		t.Errorf("unvalid state for sun %d", int(state))
+		t.Errorf("invalid state for sun %d", int(state))
 	}
 
 	s = s.WithSun(Down)
 	if state := s.SunState(); state != Down {
-		t.Errorf("unvalid state for sun %d", int(state))
+		t.Errorf("invalid state for sun %d", int(state))
 	}
 
 	s = s.WithSun(PolarTwighlight)
 	if state := s.SunState(); state != PolarTwighlight {
-		t.Errorf("unvalid state for sun %d", int(state))
+		t.Errorf("invalid state for sun %d", int(state))
 	}
 
 	s = s.WithSun(Up)
 	if state := s.SunState(); state != Up {
-		t.Errorf("unvalid state for sun %d", int(state))
+		t.Errorf("invalid state for sun %d", int(state))
 	}
 }

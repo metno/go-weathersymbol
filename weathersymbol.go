@@ -23,7 +23,7 @@ func (w WeatherSymbol) IsValid() bool {
 	return ok
 }
 
-// String returns a human-readable text describing the weather symobl.
+// String returns a human-readable text describing the weather symbol.
 func (w WeatherSymbol) String() string {
 	str, ok := pretty[w.WithoutSunState()]
 	if !ok {
@@ -36,7 +36,7 @@ func (w WeatherSymbol) String() string {
 // Identifier returns a unique identifier for the weather symbol, or the
 // special string "<error>" if the symbol is invalid.
 //
-// Except for the <error> sting, you can find images with matching names under https://github.com/metno/weathericons
+// Except for the <error> string, you can find images with matching names under https://github.com/metno/weathericons
 func (w WeatherSymbol) Identifier() string {
 
 	str, ok := identifiers[w.WithoutSunState()]
@@ -79,7 +79,7 @@ func (w WeatherSymbol) WithCorrectedTemperature(temperature float32) WeatherSymb
 	return w.WithPhase(phase)
 }
 
-// WithPhase modifies the eather symbol to use the given precipitation phase.
+// WithPhase modifies the weather symbol to use the given precipitation phase.
 func (w WeatherSymbol) WithPhase(p PrecipitationPhase) WeatherSymbol {
 
 	value := WeatherSymbol(w & sunStateMask)
