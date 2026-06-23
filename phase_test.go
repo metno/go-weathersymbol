@@ -57,7 +57,7 @@ func TestConvertNight(t *testing.T) {
 	}
 }
 
-func TestConvertPolarTwighlight(t *testing.T) {
+func TestConvertPolarTwilight(t *testing.T) {
 	s1 := RainShowers.WithSun(PolarTwighlight)
 	s2 := s1.WithPhase(PhaseSnow)
 	if s2 != SnowShowers.WithSun(PolarTwighlight) {
